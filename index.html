@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>뜰래말래 3기 신청폼</title>
+<style>
+  :root{
+    --ink:#3b2a24;
+    --ink2:#6d5b52;
+    --ink3:#a3928a;
+    --card:#ffffff;
+    --line:#f4e6de;
+    --line2:#faf0e9;
+    --pink:#f9c9d8;
+    --lav:#ffe6a8;
+    --blue:#ffd75e;
+    --navy:#6f3d21;
+    --accent:#b8722f;
+    --bad:#c0566c;
+    --shadow:0 10px 30px rgba(150,110,70,.10), 0 2px 6px rgba(150,110,70,.05);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ink:#eef0f8;
+      --ink2:#cbb9ae;
+      --ink3:#9c8b82;
+      --card:#1b1d26;
+      --line:#2a2d3a;
+      --line2:#23262f;
+      --navy:#f7e3c4;
+      --accent:#f0c17b;
+      --bad:#ef8fa2;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0;}
+  [hidden]{display:none !important;}
+  body{
+    font-family:"Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    color:var(--ink);
+    background:#fffaf4;
+    background-image:
+      radial-gradient(90% 60% at 12% 4%, #ffe4ec 0%, rgba(255,228,236,0) 62%),
+      radial-gradient(95% 65% at 88% 72%, #fff1c4 0%, rgba(255,241,196,0) 66%),
+      radial-gradient(70% 45% at 78% 12%, #fff8e6 0%, rgba(255,248,230,0) 70%);
+    background-attachment:fixed;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-color-scheme: dark){
+    body{background:#171009;
+      background-image:
+        radial-gradient(90% 60% at 12% 4%, #3a2229 0%, rgba(58,34,41,0) 62%),
+        radial-gradient(95% 65% at 88% 72%, #33280f 0%, rgba(51,40,15,0) 66%);
+    }
+  }
+  .wrap{max-width:480px; margin:0 auto; padding:0 18px calc(34px + env(safe-area-inset-bottom));}
+  .view{display:none;}
+  .view.on{display:block; animation:fade .28s ease}
+  @keyframes fade{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+
+  /* ---------- landing ---------- */
+  .land{position:relative; padding-top:calc(52px + env(safe-area-inset-top)); text-align:center;}
+  .badge{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:12.5px; font-weight:600; color:var(--navy);
+    padding:7px 14px; border-radius:999px;
+    background:linear-gradient(100deg, #ffe1ea, #fff0c2);
+    border:1px solid rgba(255,255,255,.9);
+  }
+  @media (prefers-color-scheme: dark){ .badge{background:linear-gradient(100deg,#3d2730,#3a3118); border-color:#4a3c30;} }
+  .hero{
+    font-family:"Black Han Sans", "Pretendard", sans-serif;
+    font-size:52px; line-height:1.1; letter-spacing:-.02em;
+    margin:14px 0 0; color:var(--ink);
+  }
+  .hero-sub{
+    font-family:"Hahmlet", "Pretendard", serif; font-style:italic; font-weight:900;
+    font-size:30px; letter-spacing:.01em; color:var(--navy);
+    margin:2px 0 0;
+  }
+  .note{
+    position:relative; margin:22px 0 26px; padding:26px 22px 28px;
+    background:var(--card); border-radius:20px; box-shadow:var(--shadow);
+    border:1px solid var(--line);
+  }
+  .note p{margin:0; font-size:15px; line-height:1.85; font-weight:600; color:var(--ink);}
+  .note .pin{
+    position:absolute; right:16px; top:-10px; width:26px; height:26px; border-radius:8px;
+    background:linear-gradient(160deg,#fff4d0,#ffe4ec); border:1px solid #f8e8c8;
+  }
+  .note .dot{position:absolute; left:20px; bottom:16px; width:9px; height:9px; border-radius:50%; background:#ef7f9a;}
+  .star{position:absolute; left:6px; top:64px; opacity:.85;}
+  .yarn{position:absolute; right:2px; top:78px; opacity:.9;}
+  .btn{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    width:100%; height:56px; border-radius:16px; border:0; cursor:pointer;
+    font-family:inherit; font-size:15.5px; font-weight:700; letter-spacing:-.01em;
+    margin-bottom:12px; transition:transform .12s ease, filter .12s ease;
+  }
+  .btn:active{transform:scale(.985);}
+  .btn.primary{
+    background:linear-gradient(100deg, var(--pink) 0%, #ffe6a8 52%, var(--blue) 100%);
+    color:#6f3d21;
+  }
+  .btn.ghost{background:var(--card); color:var(--ink); border:1px solid var(--line); box-shadow:var(--shadow);}
+  .linkbtn{
+    display:block; width:100%; margin:6px 0 2px; padding:10px; background:none; border:0;
+    font-family:inherit; font-size:13px; font-weight:600; color:var(--accent); cursor:pointer;
+  }
+  .foot{
+    margin-top:26px; text-align:center; font-size:10.5px; letter-spacing:.18em;
+    color:var(--ink3); font-family:"Barlow Condensed", "Pretendard", sans-serif;
+  }
+
+  /* ---------- form ---------- */
+  .topbar{
+    display:flex; align-items:center; gap:10px;
+    padding:calc(14px + env(safe-area-inset-top)) 0 10px;
+  }
+  .pill{
+    height:36px; padding:0 14px; border-radius:999px; border:1px solid var(--line);
+    background:var(--card); color:var(--ink); font-family:inherit; font-size:12.5px; font-weight:600;
+    box-shadow:0 2px 8px rgba(150,110,70,.07); cursor:pointer; white-space:nowrap;
+  }
+  .formtitle{
+    flex:1; text-align:center; font-size:14.5px; font-weight:700; color:var(--ink);
+    padding-right:64px; letter-spacing:-.01em;
+  }
+  /* the yarn progress bar */
+  .yarnbar{padding:2px 0 0;}
+  .track{
+    position:relative; height:2mm; border-radius:1mm;
+    background:#f8e9dd;
+    background-image:repeating-linear-gradient(118deg, rgba(255,255,255,.85) 0 .8px, rgba(255,255,255,0) .8px 3.2px);
+    overflow:visible;
+  }
+  @media (prefers-color-scheme: dark){ .track{background:#3a2f26; background-image:repeating-linear-gradient(118deg, rgba(255,255,255,.07) 0 .8px, rgba(255,255,255,0) .8px 3.2px);} }
+  .fill{
+    position:absolute; left:0; top:0; bottom:0; width:8%; min-width:2mm; border-radius:1mm;
+    background:linear-gradient(90deg, #f7b9cc 0%, #ffdf9a 42%, #ffd75e 100%);
+    background-size:200% 100%;
+    box-shadow:0 1px 4px rgba(200,150,80,.30);
+    transition:width .5s cubic-bezier(.5,.1,.2,1), background-position .6s linear;
+  }
+  .fill::after{
+    content:""; position:absolute; inset:0; border-radius:1mm; opacity:.55;
+    background-image:repeating-linear-gradient(118deg, rgba(255,255,255,.95) 0 1px, rgba(255,255,255,0) 1px 3px);
+  }
+  .ball{
+    position:absolute; right:-9px; top:50%; transform:translateY(-50%) rotate(var(--rot,0deg));
+    width:19px; height:19px; transition:transform .5s ease;
+    filter:drop-shadow(0 2px 4px rgba(170,120,60,.3));
+  }
+  .qcard{
+    margin-top:16px; background:var(--card); border:1px solid var(--line);
+    border-radius:22px; padding:22px 20px 18px; box-shadow:var(--shadow);
+  }
+  .qhead{display:flex; align-items:center; gap:8px; margin-bottom:12px;}
+  .qbadge{
+    font-family:"JetBrains Mono", monospace; font-size:11.5px; font-weight:700; letter-spacing:.02em;
+    color:var(--navy); background:#fff0cb; border-radius:999px; padding:4px 10px;
+  }
+  @media (prefers-color-scheme: dark){ .qbadge{background:#3a3118;} }
+  .qtag{font-size:11.5px; font-weight:600; color:var(--ink3);}
+  .qtext{font-size:17px; font-weight:700; line-height:1.5; margin:0 0 4px; letter-spacing:-.01em; word-break:keep-all;}
+  .qhint{margin:6px 0 0; font-size:13px; color:var(--ink3); font-weight:500; word-break:keep-all;}
+  input.ans, textarea.ans{
+    display:block; width:100%; margin-top:16px; padding:15px 16px;
+    border-radius:14px; border:1.5px solid var(--line); background:transparent;
+    font-family:inherit; font-size:15px; color:var(--ink); outline:none;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  input.ans::placeholder, textarea.ans::placeholder{color:var(--ink3);}
+  input.ans:focus, textarea.ans:focus{border-color:#f2c98a; box-shadow:0 0 0 4px rgba(242,201,138,.28);}
+  textarea.ans{min-height:132px; resize:vertical; line-height:1.65;}
+  .opts{margin-top:16px; display:flex; flex-direction:column; gap:9px;}
+  .opt{
+    display:flex; align-items:center; gap:10px; width:100%; text-align:left;
+    padding:14px 15px; border-radius:14px; border:1.5px solid var(--line);
+    background:transparent; color:var(--ink); font-family:inherit; font-size:14.5px; font-weight:600;
+    line-height:1.4; cursor:pointer; transition:all .14s ease; word-break:keep-all;
+  }
+  .opt .mark{
+    flex:0 0 auto; width:18px; height:18px; border-radius:50%; border:1.5px solid #e8d5c6;
+    display:flex; align-items:center; justify-content:center; font-size:11px; color:transparent;
+  }
+  .opt.multi .mark{border-radius:6px;}
+  .opt.sel{
+    border-color:#f3c37c;
+    background:linear-gradient(100deg, rgba(249,201,216,.42), rgba(255,215,94,.35));
+    color:var(--navy);
+  }
+  .opt.sel .mark{border-color:#f0b45c; background:#f0b45c; color:#fff;}
+  .etcwrap{margin-top:2px;}
+  .consentbox{
+    margin-top:16px; padding:14px 15px; border-radius:14px; border:1px solid var(--line);
+    background:linear-gradient(180deg, rgba(249,201,216,.16), rgba(255,215,94,.18));
+    font-size:12.5px; line-height:1.7; color:var(--ink2);
+  }
+  .consentbox ul{margin:0; padding-left:16px;}
+  .consentbox li{margin:3px 0; word-break:keep-all;}
+  .errline{margin:12px 0 0; font-size:12.5px; font-weight:600; color:var(--bad); min-height:1px;}
+  .navrow{display:flex; gap:10px; margin-top:18px;}
+  .navrow .btn{margin:0; height:52px; font-size:15px;}
+  .navrow .btn.prev{flex:0 0 34%; background:var(--card); border:1.5px solid var(--line); color:var(--ink2); font-weight:600; box-shadow:none;}
+  .navrow .btn.next{
+    flex:1; background:linear-gradient(100deg, var(--pink) 0%, #ffe6a8 52%, var(--blue) 100%); color:#6f3d21;
+  }
+  .navrow .btn.next[disabled]{filter:grayscale(.55) opacity(.6);}
+
+  /* ---------- activities ---------- */
+  .card{background:var(--card); border:1px solid var(--line); border-radius:22px; padding:20px; box-shadow:var(--shadow); margin-bottom:14px;}
+  .card h3{margin:0 0 12px; font-size:15px; font-weight:800; letter-spacing:-.01em;}
+  .card ul{margin:0; padding-left:18px;}
+  .card li{font-size:13.5px; line-height:1.85; color:var(--ink2); word-break:keep-all;}
+  .card p{margin:10px 0 0; font-size:13.5px; line-height:1.7; color:var(--ink2); word-break:keep-all;}
+  .gallery{display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; scrollbar-width:none; margin:0 -4px;}
+  .gallery::-webkit-scrollbar{display:none;}
+  .gallery img{flex:0 0 auto; width:74%; max-width:260px; border-radius:14px; display:block; aspect-ratio:4/3; object-fit:cover; background:#f8efe6;}
+  .cur{margin-bottom:8px; padding:12px 14px; border-radius:14px; border:1px solid var(--line2); background:rgba(255,247,236,.6);}
+  @media (prefers-color-scheme: dark){ .cur{background:rgba(58,48,40,.5);} }
+  .cur .ct{font-size:13px; font-weight:800; color:var(--navy); margin-bottom:4px;}
+  .cur ul{margin:0; padding-left:16px;}
+  .cur li{font-size:12.8px; line-height:1.7; color:var(--ink2);}
+  .facts{margin-top:6px; display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .fact{padding:12px; border-radius:12px; border:1px solid var(--line2); background:rgba(255,247,236,.6);}
+  @media (prefers-color-scheme: dark){ .fact{background:rgba(58,48,40,.5);} }
+  .fact .l{font-size:11.5px; color:var(--ink3); font-weight:600; margin-bottom:3px;}
+  .fact .v{font-size:13px; font-weight:700; color:var(--ink);}
+  .micro{font-size:11.5px; color:var(--ink3); margin:14px 0 0; line-height:1.6;}
+
+  /* ---------- done / admin ---------- */
+  .done{margin-top:calc(70px + env(safe-area-inset-top)); text-align:center;}
+  .done .big{font-size:44px; margin-bottom:10px;}
+  .done h2{margin:0 0 8px; font-size:22px; letter-spacing:-.02em;}
+  .done p{margin:0 0 6px; font-size:14px; color:var(--ink2); line-height:1.7;}
+  .receipt{
+    display:inline-block; margin:18px 0 22px; padding:12px 20px; border-radius:14px;
+    border:1.5px dashed #ecd6bb; font-family:"JetBrains Mono", monospace; font-size:16px;
+    font-weight:700; color:var(--navy); letter-spacing:.06em;
+  }
+  .adm{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:16px; margin-bottom:12px; box-shadow:var(--shadow);}
+  .adm .h{display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin-bottom:10px;}
+  .adm .n{font-size:15px; font-weight:800;}
+  .adm .t{font-size:11px; color:var(--ink3); font-family:"JetBrains Mono", monospace;}
+  .adm dl{margin:0; display:grid; grid-template-columns:76px 1fr; gap:4px 10px;}
+  .adm dt{font-size:11.5px; color:var(--ink3); font-weight:600; padding-top:1px;}
+  .adm dd{margin:0; font-size:13px; color:var(--ink); line-height:1.6; white-space:pre-wrap; word-break:break-word;}
+</style>
+</head>
+<body>
+
+<!-- ================= LANDING ================= -->
+<section class="view on" id="v-land">
+  <div class="wrap land">
+    <svg class="star" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l2.9 7.1 7.5.5-5.8 4.9 1.9 7.4L12 17.4 5.5 21.5l1.9-7.4L1.6 9.2l7.5-.5z" fill="#f6b9cf"/></svg>
+    <svg class="yarn" width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r="13" fill="none" stroke="#e0b56a" stroke-width="1.6"/>
+      <path d="M9 14c7 3 14 9 18 17M31 14c-7 3-14 9-18 17M8 22c8-1 17-1 24 0" fill="none" stroke="#e0b56a" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M32 20c3 2 4 5 3 8" fill="none" stroke="#f2a2be" stroke-width="1.4" stroke-linecap="round"/>
+    </svg>
+    <div class="badge"><span>🧶</span> 20대 연합 뜨개질 동아리</div>
+    <h1 class="hero">뜰래말래</h1>
+    <p class="hero-sub">3기 모집</p>
+    <div class="note">
+      <div class="pin"></div>
+      <p>나를 위한 한 땀, 누군가를 위한 한 땀.<br>따뜻한 공간에 모여 각자의 속도로<br>작품을 만들어 가요 🤍</p>
+      <span class="dot"></span>
+    </div>
+    <button class="btn primary" id="goForm">지원서 작성하기 <span>→</span></button>
+    <button class="btn ghost" id="goAct"><span>✨</span> 뜰래말래 활동보기</button>
+    <div class="foot">TTEULLAE MALLAE KNITTING CLUB</div>
+  </div>
+</section>
+
+<!-- ================= FORM ================= -->
+<section class="view" id="v-form">
+  <div class="wrap">
+    <div class="topbar">
+      <button class="pill" id="btnHome">← 처음으로</button>
+      <div class="formtitle">🧶 3기 지원서</div>
+    </div>
+    <div class="yarnbar">
+      <div class="track">
+        <div class="fill" id="barFill" style="width:8%">
+          <svg class="ball" id="barBall" viewBox="0 0 24 24" aria-hidden="true">
+            <defs>
+              <radialGradient id="yg" cx="35%" cy="30%" r="75%">
+                <stop offset="0%" stop-color="#fbe3ee"/>
+                <stop offset="55%" stop-color="#f3bcd6"/>
+                <stop offset="100%" stop-color="#cdd8f7"/>
+              </radialGradient>
+            </defs>
+            <circle cx="12" cy="12" r="10" fill="url(#yg)"/>
+            <path d="M4.5 9.5c5 2 10 6 13 12M19.5 9.5c-5 2-10 6-13 12M3.4 14c5.5-.9 11.6-.9 17.2 0" fill="none" stroke="#ffffff" stroke-opacity=".75" stroke-width="1.1" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="qcard" id="qcard"></div>
+  </div>
+</section>
+
+<!-- ================= ACTIVITIES ================= -->
+<section class="view" id="v-act">
+  <div class="wrap">
+    <div class="topbar">
+      <button class="pill" id="btnBackLand">← 돌아가기</button>
+      <div class="formtitle">뜰래말래 활동보기</div>
+    </div>
+
+    <div class="card">
+      <h3>📸 우리들의 활동모습</h3>
+      <div class="gallery">
+        <img src="photo1.png" alt="뜨개 모임 활동 사진 1">
+        <img src="photo2.png" alt="뜨개 모임 활동 사진 2">
+        <img src="photo3.png" alt="뜨개 모임 활동 사진 3">
+        <img src="photo4.png" alt="뜨개 모임 활동 사진 4">
+        <img src="photo5.png" alt="뜨개 모임 활동 사진 5">
+        <img src="photo6.png" alt="뜨개 모임 활동 사진 6">
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🧶 인기 도안 리스트</h3>
+      <ul>
+        <li>뜨개 줄 이어폰</li>
+        <li>키링 / 인형</li>
+        <li>카드지갑 / 주머니</li>
+        <li>책갈피 / 북마크</li>
+        <li>가방 / 파우치</li>
+        <li>목도리 / 뜨개 꽃</li>
+      </ul>
+      <p>🌟 그 외 원하는 도안도 자유롭게 만들 수 있어요!</p>
+    </div>
+
+    <div class="card">
+      <h3>🧶 시즌별 활동 커리큘럼</h3>
+      <div class="cur"><div class="ct">12월 | 따뜻한 첫 만남</div><ul><li>코바늘 기초 및 겨울 소품 만들기</li><li>크리스마스 온기 나눔</li></ul></div>
+      <div class="cur"><div class="ct">1~2월 | 겨울을 따뜻하게</div><ul><li>목도리, 바라클라바 만들기</li><li>어르신들을 위한 방한용품 기부</li></ul></div>
+      <div class="cur"><div class="ct">3~4월 | 봄을 뜨는 우리</div><ul><li>키링, 뜨개 꽃 등 소품 만들기</li><li>조별 공동 작품 및 기부 플리마켓</li></ul></div>
+      <div class="cur"><div class="ct">5월 | 시들지 않는 마음</div><ul><li>뜨개 꽃다발, 파우치 만들기</li><li>어버이날 꽃 나눔 및 작품 전시</li></ul></div>
+      <p>※ 개인 작품 제작과 나눔 활동을 병행하며, 기부 작품은 운영진이 모아 전달할 예정입니다. 나눔 활동은 희망자에 한해 진행되며 기관 협의에 따라 변경될 수 있습니다.</p>
+    </div>
+
+    <div class="card">
+      <h3>🧶 모집 대상</h3>
+      <ul>
+        <li>코바늘과 뜨개질을 배워보고 싶은 분</li>
+        <li>아기자기한 작품을 직접 만들고 싶은 분</li>
+        <li>새로운 사람들과 함께 취미를 즐기고 싶은 분</li>
+        <li>취미를 통해 따뜻한 나눔을 경험하고 싶은 분</li>
+      </ul>
+      <p>처음 코바늘을 잡는 분들도 환영해요!</p>
+    </div>
+
+    <div class="card">
+      <h3>🧶 활동 안내</h3>
+      <ul>
+        <li>격주 금~일 중 소규모 정기 모임</li>
+        <li>뜨개하기 좋은 카페 및 실내 공간에서 활동</li>
+        <li>개인 작품 제작, 조별 활동 및 작품 전시</li>
+        <li>시즌별 뜨개 작품 기부 및 나눔</li>
+        <li>친목 모임 및 번개 활동</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>🧶 준비물 및 활동 비용</h3>
+      <ul>
+        <li>기본 준비물(보유 시) : 코바늘, 돗바늘, 단수링, 실</li>
+        <li>개인 재료비 (공동구매 가능)</li>
+        <li>MT 및 장소 대관 시 1/N</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>🧶 3기 모집 안내</h3>
+      <div class="facts">
+        <div class="fact"><div class="l">모집 기간</div><div class="v">12.10(목)부터</div></div>
+        <div class="fact"><div class="l">전체 활동 규모</div><div class="v">20명 내외</div></div>
+        <div class="fact"><div class="l">신규 모집 인원</div><div class="v">5명</div></div>
+        <div class="fact"><div class="l">활동 기간</div><div class="v">2026.12 ~ 2027.05</div></div>
+        <div class="fact"><div class="l">활동 지역</div><div class="v">서울·경기권</div></div>
+      </div>
+    </div>
+
+    <button class="btn primary" id="goForm2">지원서 작성하기 <span>→</span></button>
+    <div class="foot">TTEULLAE MALLAE KNITTING CLUB</div>
+  </div>
+</section>
+
+<!-- ================= DONE ================= -->
+<section class="view" id="v-done">
+  <div class="wrap done">
+    <div class="big">🧶</div>
+    <h2>지원서가 도착했어요</h2>
+    <p>한 땀 한 땀 정성껏 읽어볼게요.<br>운영진이 확인한 뒤 연락드릴게요!</p>
+    <button class="btn primary" id="btnDoneHome">처음으로</button>
+  </div>
+</section>
+
+<script>
+window.TTLM_FORM = {
+  action: "https://docs.google.com/forms/d/e/1FAIpQLSeh5MISWF5CCqXMoEQet9dvkPjRP9UMhzqqjZk_KFgCuprUPQ/formResponse",
+  entries: {
+    name: "entry.311128683",
+    birth: "entry.431356742",
+    school: "entry.937550768",
+    contact: "entry.224648736",
+    region: "entry.1913235870",
+    experience: "entry.1578689703",
+    motivation: "entry.425893652",
+    activities: "entry.847712278",
+    activitiesEtc: "entry.260106139",
+    days: "entry.1707058778",
+    daysEtc: "entry.1156065029",
+    commitment: "entry.977531852",
+    donation: "entry.1100021197",
+    consent: "entry.1825401297"
+  }
+};
+</script>
+<script>
+(function(){
+  "use strict";
+
+  var FORM = window.TTLM_FORM || {action:"", entries:{}};
+
+  var QUESTIONS = [
+    {id:"name", type:"text", q:"이름을 입력해 주세요.", ph:""},
+    {id:"birth", type:"text", q:"출생연도를 입력해 주세요.", ph:"예: 2001", mode:"numeric"},
+    {id:"school", type:"text", q:"학교 및 학과 또는 현재 소속을 알려주세요.", ph:""},
+    {id:"contact", type:"text", q:"연락처를 입력해 주세요.", ph:"예: 010-1234-5678", mode:"tel"},
+    {id:"region", type:"text", q:"함께 뜨개질하고 싶은 동네가 있나요?", ph:"", hint:"(예: 신촌, 홍대, 건대, 강남 등)"},
+    {id:"experience", type:"single", q:"뜨개질을 해보신 경험이 있나요?", options:[
+      "코바늘도 처음 잡아봐요!",
+      "배워본 적은 있지만 아직 서툴러요.",
+      "간단한 작품은 혼자 만들 수 있어요.",
+      "다양한 도안에 도전할 수 있어요."
+    ]},
+    {id:"motivation", type:"long", q:"뜰래말래에 지원하게 된 계기가 궁금해요!", hint:"(부담 없이 편하게 작성해 주세요.)"},
+    {id:"activities", type:"multi", q:"뜰래말래에서 어떤 활동을 해보고 싶으신가요?", etc:true, options:[
+      "코바늘 및 뜨개질 기초 배우기",
+      "나만의 뜨개 작품 만들기",
+      "새로운 사람들과 친목 쌓기",
+      "뜨개 작품 기부 및 나눔",
+      "기부 플리마켓 참여",
+      "조별 공동 작품 제작 및 전시",
+      "기타"
+    ]},
+    {id:"days", type:"multi", q:"정기 모임에 참여하기 편한 요일은 언제인가요?", etc:true, etcLabel:"기타 (다른요일 작성)", options:[
+      "금요일", "토요일", "일요일", "기타 (다른요일 작성)"
+    ]},
+    {id:"commitment", type:"single", q:"뜰래말래는 2026년 12월부터 2027년 5월까지 격주로 정기 모임을 진행합니다. 꾸준히 참여하실 수 있나요?", options:[
+      "네! 꾸준히 참여할 수 있어요.",
+      "개인 일정에 따라 조율이 필요해요.",
+      "운영진과 상의하고 싶어요."
+    ]},
+    {id:"donation", type:"single", q:"직접 만든 뜨개 작품을 기부하거나 나누는 활동에 참여할 의향이 있으신가요?", options:[
+      "적극적으로 참여해 보고 싶어요!",
+      "기회가 된다면 함께하고 싶어요.",
+      "아직 잘 모르지만 경험해 보고 싶어요.",
+      "개인 취미 활동 위주로 참여하고 싶어요."
+    ]},
+    {id:"consent", type:"consent", q:"개인정보 수집 및 이용에 동의하시나요?", last:true}
+  ];
+
+  var CONSENT_ITEMS = [
+    "수집 항목 : 이름, 출생연도, 연락처, 소속, 활동 지역 및 지원서 응답",
+    "수집 목적 : 동아리 부원 모집, 선발 및 활동 안내",
+    "보유 기간 : 미선발자는 모집 종료 후 30일 이내, 선발자는 활동 종료 후 30일 이내 파기",
+    "개인정보 수집 및 이용에 대한 동의를 거부할 수 있으며, 필수 정보 수집에 동의하지 않을 경우 모집 절차 참여가 제한될 수 있습니다."
+  ];
+
+  var answers = {};       // kept in memory only — never written to shared storage
+  var step = 0;
+  var busy = false;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var views = ["v-land","v-form","v-act","v-done"];
+
+  function show(name){
+    views.forEach(function(v){ $(v).classList.toggle("on", v === name); });
+    window.scrollTo(0,0);
+  }
+
+  /* ---------- progress bar ---------- */
+  function paintBar(i){
+    var pct = Math.round(((i + 1) / QUESTIONS.length) * 100);
+    var fill = $("barFill");
+    fill.style.width = Math.max(pct, 8) + "%";
+    $("barBall").style.setProperty("--rot", (i * 47) + "deg");
+  }
+
+  /* ---------- question render ---------- */
+  function render(){
+    var q = QUESTIONS[step];
+    var card = $("qcard");
+    var html = '<div class="qhead"><span class="qbadge">Q' + (step+1) + '</span>';
+    if (q.type === "multi") html += '<span class="qtag">복수 선택</span>';
+    if (q.last) html += '<span class="qtag">마지막</span>';
+    html += '</div>';
+    html += '<p class="qtext">' + esc(q.q) + '</p>';
+    if (q.hint) html += '<p class="qhint">' + esc(q.hint) + '</p>';
+
+    if (q.type === "text" || q.type === "long"){
+      var cur = answers[q.id] || "";
+      if (q.type === "text"){
+        html += '<input class="ans" id="inAns" type="text" ' +
+          (q.mode ? 'inputmode="' + q.mode + '" ' : "") +
+          'placeholder="' + esc(q.ph || "") + '" value="' + esc(cur) + '">';
+      } else {
+        html += '<textarea class="ans" id="inAns" placeholder="' + esc(q.ph || "자유롭게 적어주세요.") + '">' + esc(cur) + '</textarea>';
+      }
+    }
+
+    if (q.type === "single" || q.type === "multi"){
+      html += '<div class="opts">';
+      q.options.forEach(function(o, idx){
+        var sel = q.type === "multi"
+          ? (answers[q.id] || []).indexOf(o) > -1
+          : answers[q.id] === o;
+        html += '<button class="opt' + (q.type === "multi" ? " multi" : "") + (sel ? " sel" : "") +
+          '" data-opt="' + idx + '"><span class="mark">✓</span><span>' + esc(o) + '</span></button>';
+      });
+      html += '</div>';
+      if (q.etc){
+        html += '<div class="etcwrap" id="etcWrap" ' + (isEtc(q) ? "" : "hidden") + '>' +
+          '<input class="ans" id="inEtc" type="text" placeholder="' +
+          (q.etcLabel ? "편한 요일을 적어주세요" : "기타 의견을 적어주세요") +
+          '" value="' + esc(answers[q.id + "_etc"] || "") + '"></div>';
+      }
+    }
+
+    if (q.type === "consent"){
+      html += '<div class="consentbox"><ul>' + CONSENT_ITEMS.map(function(c){
+        return "<li>" + esc(c) + "</li>";
+      }).join("") + '</ul></div>';
+      html += '<div class="opts">';
+      ["① 동의합니다.","② 동의하지 않습니다."].forEach(function(o){
+        html += '<button class="opt" data-consent="' + o + '"><span class="mark">✓</span><span>' + esc(o) + '</span></button>';
+      });
+      html += '</div>';
+    }
+
+    html += '<p class="errline" id="errline"></p>';
+    html += '<div class="navrow">' +
+      '<button class="btn prev" id="btnPrev"' + (step === 0 ? " disabled" : "") + '>← 이전</button>' +
+      '<button class="btn next" id="btnNext">' + (step === QUESTIONS.length - 1 ? "지원서 제출하기 →" : "다음 →") + '</button>' +
+      '</div>';
+    card.innerHTML = html;
+
+    // restore selection visuals for consent
+    if (q.type === "consent"){
+      var cv = answers[q.id];
+      card.querySelectorAll("[data-consent]").forEach(function(b){
+        b.addEventListener("click", function(){
+          answers[q.id] = b.getAttribute("data-consent");
+          card.querySelectorAll("[data-consent]").forEach(function(x){ x.classList.toggle("sel", x === b); });
+          $("errline").textContent = "";
+        });
+        if (cv && b.getAttribute("data-consent") === cv) b.classList.add("sel");
+      });
+    }
+
+    if (q.type === "text" || q.type === "long"){
+      var inp = $("inAns");
+      inp.addEventListener("input", function(){ answers[q.id] = inp.value; $("errline").textContent = ""; });
+    }
+
+    if (q.type === "single" || q.type === "multi"){
+      card.querySelectorAll(".opt").forEach(function(b){
+        b.addEventListener("click", function(){
+          var o = q.options[+b.getAttribute("data-opt")];
+          if (q.type === "multi"){
+            var arr = answers[q.id] || [];
+            var i = arr.indexOf(o);
+            if (i > -1){ arr.splice(i,1); b.classList.remove("sel"); }
+            else { arr.push(o); b.classList.add("sel"); }
+            answers[q.id] = arr;
+          } else {
+            answers[q.id] = o;
+            card.querySelectorAll(".opt").forEach(function(x){ x.classList.toggle("sel", x === b); });
+          }
+          if (q.etc){
+            $("etcWrap").hidden = !isEtc(q);
+            if (isEtc(q)) $("inEtc").focus();
+          }
+          $("errline").textContent = "";
+        });
+      });
+      if (q.etc){
+        var e = $("inEtc");
+        if (e) e.addEventListener("input", function(){ answers[q.id + "_etc"] = e.value; });
+      }
+    }
+
+    $("btnPrev").addEventListener("click", function(){
+      if (step > 0){ step--; render(); paintBar(step); }
+    });
+    $("btnNext").addEventListener("click", onNext);
+    paintBar(step);
+  }
+
+  function isEtc(q){
+    var arr = answers[q.id] || [];
+    if (q.etcLabel) return arr.indexOf(q.etcLabel) > -1;
+    return arr.indexOf("기타") > -1;
+  }
+
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  function onNext(){
+    var q = QUESTIONS[step];
+    var err = $("errline");
+    var ok = true, msg = "";
+
+    if (q.type === "text" || q.type === "long"){
+      if (!(answers[q.id] || "").trim()){ ok = false; msg = "이 항목은 꼭 적어주세요."; }
+    } else if (q.type === "single"){
+      if (!answers[q.id]){ ok = false; msg = "하나만 골라주세요."; }
+    } else if (q.type === "multi"){
+      if (!(answers[q.id] || []).length){ ok = false; msg = "하나 이상 골라주세요."; }
+    } else if (q.type === "consent"){
+      if (!answers[q.id]){ ok = false; msg = "동의 여부를 골라주세요."; }
+      else if (answers[q.id].indexOf("동의하지") > -1){ ok = false; msg = "동의하지 않으시면 지원서를 제출할 수 없어요."; }
+    }
+    if (!ok){
+      err.textContent = msg;
+      var card = $("qcard");
+      card.animate(
+        [{transform:"translateX(0)"},{transform:"translateX(-4px)"},{transform:"translateX(4px)"},{transform:"translateX(0)"}],
+        {duration:220}
+      );
+      return;
+    }
+
+    if (step < QUESTIONS.length - 1){
+      step++; render();
+      document.querySelector(".topbar").scrollIntoView({behavior:"smooth", block:"start"});
+    } else {
+      submit();
+    }
+  }
+
+  /* ---------- submit ---------- */
+  function submit(){
+    if (busy) return;
+    busy = true;
+    var btn = $("btnNext");
+    btn.disabled = true;
+    btn.textContent = "보내는 중…";
+
+    var body = new URLSearchParams();
+    var e = FORM.entries || {};
+    function add(key, val){
+      if (key && val != null && String(val).trim() !== "") body.append(key, String(val));
+    }
+    add(e.name, answers.name);
+    add(e.birth, answers.birth);
+    add(e.school, answers.school);
+    add(e.contact, answers.contact);
+    add(e.region, answers.region);
+    add(e.experience, answers.experience);
+    add(e.motivation, answers.motivation);
+    (answers.activities || []).forEach(function(v){ add(e.activities, v); });
+    add(e.activitiesEtc, answers.activities_etc);
+    (answers.days || []).forEach(function(v){
+      add(e.days, v === "기타 (다른요일 작성)" ? "기타" : v);
+    });
+    add(e.daysEtc, answers.days_etc);
+    add(e.commitment, answers.commitment);
+    add(e.donation, answers.donation);
+    add(e.consent, answers.consent);
+
+    fetch(FORM.action, {method: "POST", mode: "no-cors", body: body})
+      .then(function(){
+        answers = {};
+        busy = false;
+        show("v-done");
+      })
+      .catch(function(){
+        busy = false;
+        btn.disabled = false;
+        btn.textContent = "지원서 제출하기 →";
+        $("errline").textContent = "제출이 잘 되지 않았어요. 잠시 뒤 다시 눌러주세요.";
+      });
+  }
+
+  /* ---------- wiring ---------- */
+  $("goForm").addEventListener("click", function(){ step = 0; show("v-form"); render(); });
+  $("goForm2").addEventListener("click", function(){ step = 0; show("v-form"); render(); });
+  $("goAct").addEventListener("click", function(){ show("v-act"); });
+  $("btnHome").addEventListener("click", function(){ show("v-land"); });
+  $("btnBackLand").addEventListener("click", function(){ show("v-land"); });
+  $("btnDoneHome").addEventListener("click", function(){ show("v-land"); });
+})();
+</script>
+</body>
+</html>
