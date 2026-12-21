@@ -266,6 +266,7 @@
   .season-photos{display:flex; flex-direction:column; gap:10px;}
   .sphoto{margin:0; border-radius:16px; overflow:hidden; background:#f8efe6; box-shadow:0 4px 14px rgba(150,110,70,.13);}
   .sphoto img{display:block; width:100%; height:auto; max-height:640px; object-fit:cover;}
+  .sphoto video{display:block; margin:0 auto;}
   .soon-box{margin:0 2px; padding:30px 18px 28px; border-radius:18px; text-align:center; border:1.5px dashed #f1cdbd; background:linear-gradient(140deg, rgba(249,201,216,.36) 0%, rgba(255,230,168,.38) 100%);}
   @media (prefers-color-scheme: dark){ .soon-box{border-color:#5a4436; background:linear-gradient(140deg, rgba(249,201,216,.11), rgba(255,230,168,.11));} }
   .soon-title{font-size:15.5px; font-weight:800; color:var(--navy); letter-spacing:-.01em; word-break:keep-all; line-height:1.4;}
@@ -406,10 +407,10 @@
             <li>소중한 사람을 위한 선물 제작</li>
           </ul>
         </div>
-        <div class="chapter" role="button" tabindex="0" data-season="summer" aria-label="🍉 7~8월 | 여름에도 뜰래! 활동 사진 보기">
+        <div class="chapter" role="button" tabindex="0" data-season="summer" aria-label="🍉 7~8월 | 여름에도 뜰래! 활동 사진·영상 보기">
           <div class="chead">
             <div class="ct">🍉 7~8월 | 여름에도 뜰래!</div>
-            <span class="cbadge">사진 1장 ›</span>
+            <span class="cbadge">사진 1 · 영상 2 ›</span>
           </div>
           <ul>
             <li>여름 네트백 및 미니 가방 만들기</li>
@@ -883,7 +884,9 @@ window.TTLM_INQUIRY = {
       title: "🍉 7~8월 | 여름에도 뜰래!",
       items: ["여름 네트백 및 미니 가방 만들기", "뜨개 줄 이어폰 꾸미기", "시원한 카페에서 뜨개 번개 모임"],
       photos: [
-        {src: "summer-1.jpg", alt: "파란색 뜨개 가방과 분홍색 실뭉치, 노란 꽃 키링, 초록색 뜨개 조각이 놓인 책상"}
+        {src: "summer-1.jpg", alt: "파란색 뜨개 가방과 분홍색 실뭉치, 노란 꽃 키링, 초록색 뜨개 조각이 놓인 책상"},
+        {src: "summer-2.mp4", type: "video", alt: "7~8월 여름 뜨개 활동 영상 1"},
+        {src: "summer-3.mp4", type: "video", alt: "7~8월 여름 뜨개 활동 영상 2"}
       ]
     },
     autumn: {
@@ -915,9 +918,17 @@ window.TTLM_INQUIRY = {
       }).join('') + '</ul>' +
       '</div>';
     if (s.photos.length){
+      var vidCount = s.photos.filter(function(p){ return p.type === "video"; }).length;
+      var picCount = s.photos.length - vidCount;
+      var galHead = vidCount
+        ? '<h3>📸 활동 사진 ' + picCount + '장 · 🎬 영상 ' + vidCount + '개</h3>'
+        : '<h3>📸 활동 사진</h3><span class="sgal-count">' + picCount + '장</span>';
       html += '<div class="card season-gallery-card">' +
-        '<div class="sgal-head"><h3>📸 활동 사진</h3><span class="sgal-count">' + s.photos.length + '장</span></div>' +
+        '<div class="sgal-head">' + galHead + '</div>' +
         '<div class="season-photos">' + s.photos.map(function(p){
+          if (p.type === "video"){
+            return '<figure class="sphoto"><video src="' + esc(p.src) + '" aria-label="' + esc(p.alt) + '" controls playsinline preload="metadata" style="width:100%;height:auto;max-height:640px;display:block;background:#000"></video></figure>';
+          }
           return '<figure class="sphoto"><img src="' + esc(p.src) + '" alt="' + esc(p.alt) + '"></figure>';
         }).join('') + '</div>' +
         '</div>';
