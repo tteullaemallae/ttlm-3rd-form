@@ -106,6 +106,8 @@
     color:#6f3d21;
   }
   .btn.ghost{background:var(--card); color:var(--ink); border:1px solid var(--line); box-shadow:var(--shadow);}
+  .btn.ghost.soft{background:linear-gradient(100deg, rgba(249,201,216,.36) 0%, rgba(255,230,168,.38) 100%); color:var(--navy);}
+  @media (prefers-color-scheme: dark){ .btn.ghost.soft{background:linear-gradient(100deg, rgba(249,201,216,.15) 0%, rgba(255,230,168,.14) 100%);} }
   .linkbtn{
     display:block; width:100%; margin:6px 0 2px; padding:10px; background:none; border:0;
     font-family:inherit; font-size:13px; font-weight:600; color:var(--accent); cursor:pointer;
@@ -270,6 +272,33 @@
   .soon-emoji{display:inline-block; font-size:30px; line-height:1; vertical-align:-3px; margin-right:4px;}
   .soon-box .soon-sub{margin:8px 0 0; font-size:13px; font-weight:500; line-height:1.65; color:var(--ink2); word-break:keep-all;}
 
+  /* ---------- inquire ---------- */
+  .inqhead{
+    margin-top:16px; padding:22px 20px 20px; border-radius:22px; border:1px solid var(--line);
+    background:linear-gradient(135deg, rgba(249,201,216,.40) 0%, rgba(255,230,168,.38) 60%, rgba(255,246,214,.20) 100%);
+    box-shadow:var(--shadow);
+  }
+  @media (prefers-color-scheme: dark){ .inqhead{background:linear-gradient(135deg, rgba(249,201,216,.13), rgba(255,230,168,.10));} }
+  .inqhead h2{margin:0 0 6px; font-size:18px; font-weight:800; letter-spacing:-.02em; color:var(--navy);}
+  .inqhead p{margin:0; font-size:13.5px; font-weight:600; line-height:1.7; color:var(--ink); word-break:keep-all;}
+  .inqcard{
+    margin-top:14px; background:var(--card); border:1px solid var(--line);
+    border-radius:22px; padding:20px 18px 18px; box-shadow:var(--shadow);
+  }
+  .field{margin-bottom:16px;}
+  .field label{display:block; margin-bottom:8px; font-size:14px; font-weight:700; color:var(--ink); letter-spacing:-.01em;}
+  .field label .req{color:var(--bad); margin-left:2px;}
+  .field input.ans, .field textarea.ans{margin-top:0;}
+  .inqbtn{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    width:100%; height:56px; margin-top:18px; border-radius:16px; border:0; cursor:pointer;
+    font-family:inherit; font-size:15.5px; font-weight:700; letter-spacing:-.01em;
+    background:linear-gradient(100deg, var(--pink) 0%, #ffe6a8 52%, var(--blue) 100%); color:#6f3d21;
+    transition:transform .12s ease, filter .12s ease;
+  }
+  .inqbtn:active{transform:scale(.985);}
+  .inqbtn[disabled]{filter:grayscale(.55) opacity(.6);}
+
   /* ---------- done / admin ---------- */
   .done{margin-top:calc(70px + env(safe-area-inset-top)); text-align:center;}
   .done .big{font-size:44px; margin-bottom:10px;}
@@ -310,6 +339,7 @@
     </div>
     <button class="btn primary" id="goForm">지원서 작성하기 <span>→</span></button>
     <button class="btn ghost" id="goAct"><span>✨</span> 뜰래말래 활동보기</button>
+    <button class="btn ghost soft" id="goInquire"><span>💬</span> 문의하기</button>
     <div class="foot">TTEULLAE MALLAE KNITTING CLUB</div>
   </div>
 </section>
@@ -427,6 +457,47 @@
   </div>
 </section>
 
+<!-- ================= INQUIRE ================= -->
+<section class="view" id="v-inquire">
+  <div class="wrap">
+    <div class="topbar">
+      <button class="pill" id="btnInqHome">← 처음으로</button>
+      <div class="formtitle">문의하기</div>
+    </div>
+    <div class="inqhead">
+      <h2>💬 문의하기</h2>
+      <p>궁금한 점이 있다면 편하게 남겨 주세요. 운영진이 확인 후 연락드릴게요!</p>
+    </div>
+    <form class="inqcard" id="inqForm" novalidate>
+      <div class="field">
+        <label for="inqName">이름 또는 닉네임 <span class="req">*</span></label>
+        <input class="ans" id="inqName" name="name" type="text" autocomplete="nickname" required>
+      </div>
+      <div class="field">
+        <label for="inqContact">답변 받으실 연락처 <span class="req">*</span></label>
+        <input class="ans" id="inqContact" name="contact" type="text" placeholder="예: 010-1234-5678 / 인스타 @id / 이메일" required>
+      </div>
+      <div class="field">
+        <label for="inqBody">문의 내용 <span class="req">*</span></label>
+        <textarea class="ans" id="inqBody" name="body" required></textarea>
+      </div>
+      <p class="errline" id="inqErr"></p>
+      <button class="inqbtn" id="btnInqSend" type="submit">문의 보내기</button>
+    </form>
+    <div class="foot">TTEULLAE MALLAE KNITTING CLUB</div>
+  </div>
+</section>
+
+<!-- ================= INQUIRE DONE ================= -->
+<section class="view" id="v-inqdone">
+  <div class="wrap done">
+    <div class="big">💌</div>
+    <h2>문의가 접수되었어요!</h2>
+    <p>운영진이 확인한 뒤 남겨 주신 연락처로<br>편하게 답변드릴게요!</p>
+    <button class="btn primary" id="btnInqDoneHome">처음으로 돌아가기</button>
+  </div>
+</section>
+
 <!-- ================= DONE ================= -->
 <section class="view" id="v-done">
   <div class="wrap done">
@@ -459,10 +530,21 @@ window.TTLM_FORM = {
 };
 </script>
 <script>
+window.TTLM_INQUIRY = {
+  action: "https://docs.google.com/forms/d/e/1FAIpQLScKD4OaZg_1aRQaQ0WUGI7mlYYllulVRQzwIX1XsDr2ff8p7g/formResponse",
+  entries: {
+    name: "entry.1685061711",
+    contact: "entry.700973376",
+    body: "entry.1350560397"
+  }
+};
+</script>
+<script>
 (function(){
   "use strict";
 
   var FORM = window.TTLM_FORM || {action:"", entries:{}};
+  var INQ = window.TTLM_INQUIRY || {action:"", entries:{}};
 
   var QUESTIONS = [
     {id:"name", type:"text", q:"이름을 입력해 주세요.", ph:""},
@@ -515,7 +597,7 @@ window.TTLM_FORM = {
   var busy = false;
 
   var $ = function(id){ return document.getElementById(id); };
-  var views = ["v-land","v-form","v-act","v-season","v-done"];
+  var views = ["v-land","v-form","v-act","v-season","v-inquire","v-inqdone","v-done"];
 
   function show(name){
     views.forEach(function(v){ $(v).classList.toggle("on", v === name); });
@@ -729,6 +811,53 @@ window.TTLM_FORM = {
       });
   }
 
+  /* ---------- inquire ---------- */
+  var inqBusy = false;
+
+  function openInquire(){
+    $("inqErr").textContent = "";
+    $("inqForm").reset();
+    show("v-inquire");
+  }
+
+  function submitInquire(ev){
+    if (ev && ev.preventDefault) ev.preventDefault();
+    if (inqBusy) return;
+    var err = $("inqErr");
+    var name = $("inqName").value.trim();
+    var contact = $("inqContact").value.trim();
+    var body = $("inqBody").value.trim();
+    if (!name){ err.textContent = "이름 또는 닉네임을 적어 주세요."; $("inqName").focus(); return; }
+    if (!contact){ err.textContent = "답변 받으실 연락처를 적어 주세요."; $("inqContact").focus(); return; }
+    if (!body){ err.textContent = "문의 내용을 적어 주세요."; $("inqBody").focus(); return; }
+
+    inqBusy = true;
+    var btn = $("btnInqSend");
+    btn.disabled = true;
+    btn.textContent = "보내는 중…";
+
+    var form = new URLSearchParams();
+    var e = INQ.entries || {};
+    if (e.name) form.append(e.name, name);
+    if (e.contact) form.append(e.contact, contact);
+    if (e.body) form.append(e.body, body);
+
+    fetch(INQ.action, {method: "POST", mode: "no-cors", body: form})
+      .then(function(){
+        inqBusy = false;
+        btn.disabled = false;
+        btn.textContent = "문의 보내기";
+        $("inqForm").reset();
+        show("v-inqdone");
+      })
+      .catch(function(){
+        inqBusy = false;
+        btn.disabled = false;
+        btn.textContent = "문의 보내기";
+        err.textContent = "보내기가 잘 되지 않았어요. 잠시 뒤 다시 눌러주세요.";
+      });
+  }
+
   /* ---------- seasons ---------- */
   var SEASONS = {
     spring: {
@@ -814,6 +943,10 @@ window.TTLM_FORM = {
   $("goForm").addEventListener("click", function(){ step = 0; show("v-form"); render(); });
   $("goForm2").addEventListener("click", function(){ step = 0; show("v-form"); render(); });
   $("goAct").addEventListener("click", function(){ show("v-act"); });
+  $("goInquire").addEventListener("click", openInquire);
+  $("inqForm").addEventListener("submit", submitInquire);
+  $("btnInqHome").addEventListener("click", function(){ show("v-land"); });
+  $("btnInqDoneHome").addEventListener("click", function(){ show("v-land"); });
   $("btnHome").addEventListener("click", function(){ show("v-land"); });
   $("btnBackLand").addEventListener("click", function(){ show("v-land"); });
   $("btnDoneHome").addEventListener("click", function(){ show("v-land"); });
