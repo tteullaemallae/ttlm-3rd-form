@@ -251,6 +251,28 @@
   .fact .v{font-size:13px; font-weight:700; color:var(--ink);}
   .micro{font-size:11.5px; color:var(--ink3); margin:14px 0 0; line-height:1.6;}
 
+  /* ---------- activity preview ---------- */
+  .actprev-card{padding:18px 16px 16px;}
+  .actprev-card h3{margin:0 0 4px;}
+  .actprev-hint{margin:0 0 12px; font-size:12px; font-weight:500; color:var(--ink3); line-height:1.55; word-break:keep-all;}
+  .actprev{display:grid; grid-template-columns:repeat(6, 1fr); gap:11px 8px;}
+  .actprev .pv{grid-column:span 2; display:flex; flex-direction:column; align-items:center; gap:6px; min-width:0; cursor:pointer; -webkit-user-select:none; user-select:none; transition:transform .12s ease, filter .12s ease;}
+  .actprev .pv:nth-child(4){grid-column:2 / span 2;}
+  .actprev .pv:active{transform:scale(.97); filter:brightness(.965);}
+  .actprev .pv:focus-visible{outline:none;}
+  .actprev .pv:focus-visible .pvpix{outline:2.5px solid #f0b45c; outline-offset:2px;}
+  .actprev .pvpix{position:relative; display:block; width:100%; aspect-ratio:1/1; border-radius:14px; overflow:hidden; background:#f8efe6; border:1px solid var(--line); box-shadow:0 4px 12px rgba(150,110,70,.12); transition:box-shadow .15s ease;}
+  .actprev .pvpix img{display:block; width:100%; height:100%; object-fit:cover; object-position:center; transition:transform .3s ease;}
+  @media (hover:hover){
+    .actprev .pv:hover .pvpix{box-shadow:0 7px 16px rgba(170,120,60,.17);}
+    .actprev .pv:hover .pvpix img{transform:scale(1.045);}
+  }
+  .actprev .pvlab{display:inline-flex; align-items:center; justify-content:center; gap:2px; max-width:100%; padding:2px 8px; border-radius:999px; background:linear-gradient(100deg, rgba(249,201,216,.55), rgba(255,230,168,.62)); border:1px solid rgba(255,255,255,.9); font-size:11.5px; font-weight:700; color:var(--navy); letter-spacing:-.01em; line-height:1.5; white-space:nowrap;}
+  @media (prefers-color-scheme: dark){
+    .actprev .pvpix{background:#2a2d3a; border-color:#3a3340;}
+    .actprev .pvlab{background:linear-gradient(100deg, rgba(249,201,216,.14), rgba(255,230,168,.12)); border-color:rgba(255,255,255,.08);}
+  }
+
   /* ---------- season detail ---------- */
   .season-head{padding:22px 20px 20px; background:linear-gradient(135deg, rgba(249,201,216,.46) 0%, rgba(255,230,168,.42) 58%, rgba(255,246,214,.20) 100%);}
   @media (prefers-color-scheme: dark){ .season-head{background:linear-gradient(135deg, rgba(249,201,216,.14), rgba(255,230,168,.10));} }
@@ -379,6 +401,33 @@
     <div class="topbar">
       <button class="pill" id="btnBackLand">← 돌아가기</button>
       <div class="formtitle">뜰래말래 활동보기</div>
+    </div>
+
+    <div class="card actprev-card" id="actPreview">
+      <h3>📸 활동사진 미리보기</h3>
+      <p class="actprev-hint">사진을 누르면 해당 시즌의 활동 사진을 바로 모아 볼 수 있어요.</p>
+      <div class="actprev">
+        <div class="pv" role="button" tabindex="0" data-season="spring" aria-label="3~4월 활동 사진첩 열기">
+          <span class="pvpix"><img src="spring-1.jpg" alt="분홍 코바늘로 연보라색 뜨개 조각을 뜨고 있는 손" decoding="async"></span>
+          <span class="pvlab"><span aria-hidden="true">🌷</span> 3~4월</span>
+        </div>
+        <div class="pv" role="button" tabindex="0" data-season="may" aria-label="5~6월 활동 사진첩 열기">
+          <span class="pvpix"><img src="mayjune-2.jpg" alt="초록·황토·베이지 배색과 주황 단추가 달린 손뜨개 미니 파우치" decoding="async"></span>
+          <span class="pvlab"><span aria-hidden="true">💐</span> 5~6월</span>
+        </div>
+        <div class="pv" role="button" tabindex="0" data-season="summer" aria-label="7~8월 활동 사진첩 열기">
+          <span class="pvpix"><img src="summer-1.jpg" alt="파란색 뜨개 가방과 분홍색 실뭉치, 노란 꽃 키링, 초록색 뜨개 조각이 놓인 책상" decoding="async"></span>
+          <span class="pvlab"><span aria-hidden="true">🍉</span> 7~8월</span>
+        </div>
+        <div class="pv" role="button" tabindex="0" data-season="autumn" aria-label="9~10월 활동 사진첩 열기">
+          <span class="pvpix"><img src="autumn-3.jpg" alt="노란 해바라기 꽃무늬 흰색 손뜨개 반다나 착용 모습" decoding="async"></span>
+          <span class="pvlab"><span aria-hidden="true">🍂</span> 9~10월</span>
+        </div>
+        <div class="pv" role="button" tabindex="0" data-season="winter" aria-label="11월 활동 사진첩 열기">
+          <span class="pvpix"><img src="winter-2.jpg" alt="노란 별이 달린 초록색 코바늘 뜨개 미니 크리스마스 트리" decoding="async"></span>
+          <span class="pvlab"><span aria-hidden="true">☕</span> 11월</span>
+        </div>
+      </div>
     </div>
 
     <div class="card" id="pastCard">
@@ -974,6 +1023,16 @@ window.TTLM_INQUIRY = {
       if (e.key === "Enter" || e.key === " " || e.key === "Spacebar"){
         e.preventDefault();
         openSeason(c.getAttribute("data-season"));
+      }
+    });
+  });
+
+  document.querySelectorAll(".actprev .pv").forEach(function(p){
+    p.addEventListener("click", function(){ openSeason(p.getAttribute("data-season")); });
+    p.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " " || e.key === "Spacebar"){
+        e.preventDefault();
+        openSeason(p.getAttribute("data-season"));
       }
     });
   });
